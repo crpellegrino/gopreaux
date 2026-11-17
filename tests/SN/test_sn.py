@@ -128,3 +128,57 @@ def test_host_ext_corrects_shifted_data(fake_sn_with_data):
     fake_sn_with_data.correct_for_host_extinction(a_v=1.0)
     assert all(d.get("host_ext_corrected", False) for d in fake_sn_with_data.shifted_data["B"])
     assert all(d["mag"] < 15.0 for d in fake_sn_with_data.shifted_data["B"])
+
+def _write_phot(path, filters, mag=15.0):
+    import json
+
+    phot = {f: [{"mjd": 60000.0, "mag": mag, "err": 0.1}] for f in filters}
+    # A nondetection in a converted filter is stored with err = 9999
+    if "J" in phot:
+        phot["J"].append({"mjd": 60001.0, "mag": 18.0, "err": 9999})
+    with open(path, "w") as fh:
+        json.dump(phot, fh)
+
+
+def test_load_json_data_converts_vega_to_ab_for_opensn_only(tmp_path, fake_sn_with_data):
+    """OpenSN photometry is Vega and gets the AB - Vega offset; other sources do not."""
+    sn_dir = tmp_path / "test" / "test" / "test_sn"
+    sn_dir.mkdir(parents=True)
+    # "a_..." sorts before "test_sn_opensn.json", as data release files do
+    _write_phot(sn_dir / "a_release.json", ["R", "J"], mag=15.0)
+    _write_phot(sn_dir / "test_sn_opensn.json", ["R", "I", "J", "H", "Ks", "B"], mag=15.0)
+    _write_phot(sn_dir / "test_sn_ztf.json", ["g"], mag=15.0)
+
+    sn = fake_sn_with_data
+    sn.base_path = str(tmp_path)
+    sn.data = {}
+    sn.load_json_data()
+
+    offsets = {"I": 0.45, "H": 1.39, "Ks": 1.85, "B": 0.0}
+    for filt, off in offsets.items():
+        assert sn.data[filt][0]["mag"] == pytest.approx(15.0 + off)
+    # R and J exist in the release file, so OpenSN's copy is skipped and
+    # the release photometry is left as it was
+    for filt in ("R", "J"):
+        assert all(d["mag"] in (15.0, 18.0) for d in sn.data[filt])
+    # non-OpenSN source untouched
+    assert sn.data["g"][0]["mag"] == pytest.approx(15.0)
+
+
+def test_load_json_data_converts_nondetections_and_is_not_cumulative(
+    tmp_path, fake_sn_with_data
+):
+    sn_dir = tmp_path / "test" / "test" / "test_sn"
+    sn_dir.mkdir(parents=True)
+    _write_phot(sn_dir / "test_sn_opensn.json", ["J"], mag=15.0)
+
+    sn = fake_sn_with_data
+    sn.base_path = str(tmp_path)
+    for _ in range(2):  # loading twice must give the same values
+        sn.data = {}
+        sn.load_json_data()
+        det = [d for d in sn.data["J"] if not d.get("nondetection")]
+        nondet = [d for d in sn.data["J"] if d.get("nondetection")]
+        assert det[0]["mag"] == pytest.approx(15.0 + 0.91)
+        assert nondet[0]["mag"] == pytest.approx(18.0 + 0.91)
+        assert nondet[0]["err"] == 0.1

@@ -292,6 +292,24 @@ class SN:
         data files and loads the photometry from any that it finds.
         Loaded photometry is saved as a dictionary attribute to this class.
         """
+
+        # NOTE: This is an average of ground-based AB - Vega conversions,
+        # taken from Blanton & Roweis (2007), Hewett (2006), and the CSP
+        # filter curve information.
+        # These may not map directly to the exact instrument filter curve for
+        # each photometry point, but they provide an approximation that is at
+        # a level consistent with photometric noise and statistical error from
+        # downstream processes in our fitting routines.
+        ab_minus_vega = {
+            "R": 0.21,
+            "I": 0.45,
+            "Y": 0.63,
+            "J": 0.91,
+            "H": 1.39,
+            "K": 1.85,
+            "Ks": 1.85
+        }
+
         if not os.path.exists(
             os.path.join(self.base_path, self.classification, self.subtype, self.name)
         ):
@@ -321,6 +339,12 @@ class SN:
                     # we are processing it ourselves
                     # This includes Swift, CfA data releases
                     if ("opensn" in f and filt not in self.data.keys()) or "opensn" not in f:
+                        if "opensn" in f:
+                            # Vega -> AB conversions not handled in the processor, so we
+                            # need to convert here
+                            for mag in mag_list:
+                                mag["mag"] += ab_minus_vega.get(filt, 0.0)
+
                         self.data.setdefault(filt, []).extend(
                             [mag for mag in mag_list if mag["err"] < 9999]
                         )
