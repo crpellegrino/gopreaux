@@ -1,0 +1,85 @@
+# SN2016jca magnitudes from Swift UVOT                                                        
+# generated Tue Nov 17 15:31:52 UTC 2026 using version 2015.1                                         
+# of Peter Brown's photometry pipeline                                                      
+# and version Swift_Rel5.8(Bld47)_30Jun2023 of HEASOFT                                                      
+#                                                                                         
+# Data comes from the Swift Data Center                                                   
+# A 5 arcsec aperture is used to measure the counts for the coincidence loss correction,  
+# a 3 or 5 arcsec source aperture (based on the error) was used for the aperture photometry 
+# subtracting off the galaxy count rate in a template image  (if available),              
+# and applying an aperture correction as appropriate (based on average psf in Swift CALDB)
+# and zeropoints from Breeveld et al. (2011) which update Poole et al. (2008)             
+# including a time-dependent sensitivity loss                                             
+# to put the magnitudes on the UVOT photometric system described in that paper.   
+# The sensitivity correction has been updated based on the 2015 redetermination.        
+#
+#  Brown, P. J., Holland, S. T., Immler, S., et al. 2009, ApJ, 137, 4517
+#  Brown, P. J., et al. 2014, Ap&SS, submitted
+#  Breeveld, A. A., Landsman, W., Holland, S. T., et al. 2011, in AIP Conf. Proc. 1358,   
+#     Gamma-Ray Bursts 2010, ed. J. E. McEnergy, J. L. Racusin, & N. Gehrels                 
+#     (Melville, NY: AIP), 373; arXiv:1102.4717                                              
+#  Poole, T. S., Breeveld, A. A., Page, M. J., et al. 2008, MNRAS, 383, 627
+#                                                                                         
+#                                                                                           
+#                                                                                           
+# The underlying galaxy had the following count rates                                       
+# in a 5 arcsec aperture at the source position  
+# (missing filters list 0 but used a background region similar to the SN ):                 
+# Galaxy count rates in 5" aperture
+# V              0.617674      0.0802443
+# B               1.32209       0.118598
+# U              0.659788      0.0593986
+# UVW1           0.158427      0.0172890
+#                                                                                           
+# There are no known issues with this photometry.                                           
+#                                                                                           
+# Filter MJD[days] Mag MagErr 3SigMagLim 0.98SatLim[mag] Rate[c/s] RateErr[c/s] Ap[arcsec] Frametime[s] Exp[s] Telapse[s]
+#                                                                                           
+#                                                                                           
+#                                                                                           
+UVW1     57741.8243  16.359   0.070  19.883  11.147   2.706   0.176   3.000      0.0110322     351.78    5553.21
+UVW1     57742.0564  17.318   0.068  20.508  11.147   1.119   0.070   3.000      0.0110322    1458.20   34184.08
+UVW1     57742.7845  18.660   0.117  20.348  11.147   0.325   0.035   3.000      0.0110322     885.59     899.78
+UVW1     57743.5680  19.431   0.210  20.173  11.147   0.160   0.031   3.000      0.0110322     532.50   57567.31
+UVW1     57744.7033  19.511   0.162  20.551  11.147   0.148   0.022   3.000      0.0110322    1506.01   79835.19
+UVW1     57745.2728    NULL    NULL  20.508  11.147   0.057   0.019   3.000      0.0110322    1424.46   17659.08
+UVW1     57746.6244    NULL    NULL  20.197  11.147   0.033   0.023   3.000      0.0110322     612.50   11833.04
+UVW1     57747.8204    NULL    NULL  20.233  11.147   0.016   0.021   3.000      0.0110322     670.55   11614.03
+UVW1     57748.3238    NULL    NULL  20.270  11.147   0.050   0.022   3.000      0.0110322     654.13   41223.50
+UVW1     57749.2826    NULL    NULL  20.139  11.147   0.006   0.022   3.000      0.0110322     547.80   23457.94
+UVW1     57750.7523    NULL    NULL  19.872  11.147  -0.002   0.025   3.000      0.0110322     313.02   21288.42
+UVW1     57751.4889    NULL    NULL  20.234  11.147   0.005   0.020   3.000      0.0110322     633.68   79707.32
+UVW1     57752.7836    NULL    NULL  20.218  11.147   0.001   0.020   3.000      0.0110322     650.63   16506.13
+UVW1     57753.5802    NULL    NULL  20.485  11.147  -0.017   0.016   3.000      0.0110322    1321.27   51897.22
+UVW1     57755.5404    NULL    NULL  20.537  11.147  -0.014   0.015   3.000      0.0110322    1576.57   11975.45
+UVW1     57757.6396    NULL    NULL  20.529  11.147  -0.023   0.015   3.000      0.0110322    1469.53   40079.22
+UVW1     57758.4689    NULL    NULL  20.022  11.147  -0.047   0.020   3.000      0.0110322     435.09   80550.08
+UVW1     57759.3265    NULL    NULL  20.466  11.147  -0.029   0.015   3.000      0.0110322    1221.83   12227.89
+UVW1     57761.5137    NULL    NULL  20.384  11.147  -0.033   0.016   3.000      0.0110322     972.65   11438.06
+UVW1     57776.6971    NULL    NULL  20.552  11.147  -0.016   0.015   3.000      0.0110322    1570.53   28461.87
+UVW1     57782.8357    NULL    NULL  20.535  11.147  -0.047   0.014   3.000      0.0110322    1595.75   11870.38
+UVW1     57788.3514    NULL    NULL  20.650  11.147  -0.023   0.014   3.000      0.0110322    2453.49   23433.42
+UVW1     57790.5089    NULL    NULL  20.471  11.148  -0.036   0.015   3.000      0.0110322    1333.67   17480.79
+UVW1     57792.0757    NULL    NULL  20.657  11.147  -0.008   0.014   3.000      0.0110322    2339.80   12067.31
+UVW1     57797.2215    NULL    NULL  20.664  11.147  -0.042   0.013   3.000      0.0110322    2682.11   17885.77
+UVW1     57800.3423    NULL    NULL  20.628  11.148  -0.051   0.014   3.000      0.0110322    2660.45   17569.15
+UVW1     57802.5709    NULL    NULL  20.646  11.148  -0.037   0.014   3.000      0.0110322    2590.73   12269.69
+UVW1     57804.5941    NULL    NULL  20.583  11.148  -0.041   0.014   3.000      0.0110322    2032.43   17596.70
+UVW1     57807.6264    NULL    NULL  20.546  11.148  -0.051   0.014   3.000      0.0110322    1745.84   55674.47
+UVW1     57810.5792    NULL    NULL  20.605  11.148  -0.037   0.014   3.000      0.0110322    2217.76   18669.42
+UVW1     57813.3667    NULL    NULL  20.602  11.148  -0.035   0.014   3.000      0.0110322    2147.56   29366.96
+UVW1     57816.3212    NULL    NULL  20.493  11.148  -0.046   0.015   3.000      0.0110322    1528.80   12007.74
+UVW1     57819.6504    NULL    NULL  20.671  11.146   0.005   0.014   3.000      0.0110322    2187.27   12788.22
+UVW1     57822.4363    NULL    NULL  20.671  11.147  -0.009   0.014   3.000      0.0110322    2598.25   58842.21
+UVW1     57825.1344    NULL    NULL  20.665  11.147  -0.035   0.013   3.000      0.0110322    2517.28   40306.10
+UVW1     57828.1185    NULL    NULL  20.675  11.147  -0.015   0.014   3.000      0.0110322    2614.21   17011.66
+UVW1     57830.4371  19.951   0.196  20.668  11.146   0.099   0.018   3.000      0.0110322    2033.70   17819.75
+UVW1     57833.3653    NULL    NULL  20.606  11.147  -0.014   0.014   3.000      0.0110322    1939.00   16615.09
+UVW1     57836.3539  20.650   0.327  20.687  11.146   0.052   0.016   3.000      0.0110322    2521.65   17665.33
+UVW1     57840.7114    NULL    NULL  20.671  11.147   0.005   0.014   3.000      0.0110322    2491.88   36101.29
+UVW1     57847.3804    NULL    NULL  20.611  11.147   0.023   0.016   3.000      0.0110322    1967.81   63394.36
+UVW1     57850.2390    NULL    NULL  20.651  11.147  -0.024   0.014   3.000      0.0110322    2561.04   17681.54
+#                                                                                           
+#                                                                                           
+#                                                                                           
+#                                                                                           
